@@ -4,7 +4,7 @@ import { getMapById } from '@/data/maps'
 import { getLocationsByMap } from '@/data/locations'
 import { getStrategiesByMap } from '@/data/strategies'
 import LocationCard from '@/components/LocationCard'
-import MapViewer from '@/components/MapViewer'
+import LeafletMapViewer from '@/components/LeafletMapViewer'
 import Button from '@/components/ui/Button'
 import Badge from '@/components/ui/Badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -101,11 +101,11 @@ export default function MapDetail() {
           </div>
           <Card className="overflow-hidden">
             <div className="h-[600px]">
-              <MapViewer
+              <LeafletMapViewer
                 mapId={mapId!}
                 locations={locations}
                 selectedLocation={selectedLocation}
-                onLocationClick={(location) => {
+                onLocationClick={(location: Location) => {
                   setSelectedLocation(location)
                   // Scroll to location card
                   const element = document.getElementById(`location-${location.id}`)
