@@ -5,19 +5,23 @@ A comprehensive strategy web application for BGMI (Battlegrounds Mobile India) f
 ## Features
 
 - 🗺️ **Interactive Maps** - Explore all BGMI maps with zoom and pan
-- 📍 **Strategic Locations** - Hot drops, safe zones, loot routes
+- 📍 **42+ Strategic Locations** - Hot drops, safe zones, loot routes across all maps
 - 🎯 **Tactical Markers** - Vehicle spawns, sniper spots, cover positions
-- 💾 **Save Strategies** - Create and save your custom strategies
-- 📱 **Mobile Responsive** - Optimized for mobile devices
-- 🎨 **Modern UI** - Beautiful interface with smooth animations
+- 💾 **Pre-Built Strategies** - Expert strategies for different play styles
+- 📱 **Mobile Optimized** - Enhanced touch targets and mobile experience
+- 🎨 **Modern UI** - Beautiful dark theme with smooth animations
+- 🔍 **SEO Optimized** - Better discoverability and social sharing
+- ⏳ **Loading States** - Professional loading indicators
 
 ## Maps Included
 
-- Erangel (8x8)
-- Miramar (8x8)
-- Sanhok (4x4)
-- Vikendi (6x6)
-- Livik (2x2)
+- **Erangel** (8x8) - 14 locations
+- **Miramar** (8x8) - 5 locations
+- **Sanhok** (4x4) - 7 locations
+- **Vikendi** (6x6) - 4 locations
+- **Livik** (2x2) - 6 locations
+
+**Total: 42+ locations with detailed tips!**
 
 ## Tech Stack
 
@@ -109,10 +113,12 @@ npm run deploy
 
 ## 📚 Documentation
 
+- **[WHATS_NEW.md](./WHATS_NEW.md)** - Latest updates (v2.0!)
 - **[QUICK_START.md](./QUICK_START.md)** - Get started in 30 seconds
 - **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Full developer guide
 - **[FEATURES.md](./FEATURES.md)** - Complete feature list
 - **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Deployment guide
+- **[ANALYTICS_SETUP.md](./ANALYTICS_SETUP.md)** - Analytics guide
 - **[TIPS_AND_TRICKS.md](./TIPS_AND_TRICKS.md)** - Usage tips
 
 ## Contributing
@@ -125,4 +131,16 @@ MIT License
 
 ---
 
-**Live Demo:** Coming soon! 🚀
+## 🎉 Latest Updates (v2.0)
+
+- ✅ **22+ new locations** added across all maps
+- ✅ **SEO optimized** for better discovery
+- ✅ **Mobile enhanced** with larger touch targets
+- ✅ **Loading states** for better UX
+- ✅ **Analytics ready** to track growth
+
+**See [WHATS_NEW.md](./WHATS_NEW.md) for details!**
+
+---
+
+**Live Demo:** [Your Vercel URL] 🚀
