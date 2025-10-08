@@ -29,39 +29,43 @@ export default function MapViewer({
       >
         {({ zoomIn, zoomOut, resetTransform }) => (
           <>
-            {/* Controls */}
+            {/* Controls - Larger touch targets for mobile */}
             <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
               <Button
                 size="icon"
                 variant="secondary"
                 onClick={() => zoomIn()}
                 title="Zoom In"
+                className="md:h-10 md:w-10 h-12 w-12 touch-manipulation"
               >
-                <ZoomIn className="h-4 w-4" />
+                <ZoomIn className="h-5 w-5 md:h-4 md:w-4" />
               </Button>
               <Button
                 size="icon"
                 variant="secondary"
                 onClick={() => zoomOut()}
                 title="Zoom Out"
+                className="md:h-10 md:w-10 h-12 w-12 touch-manipulation"
               >
-                <ZoomOut className="h-4 w-4" />
+                <ZoomOut className="h-5 w-5 md:h-4 md:w-4" />
               </Button>
               <Button
                 size="icon"
                 variant="secondary"
                 onClick={() => resetTransform()}
                 title="Reset View"
+                className="md:h-10 md:w-10 h-12 w-12 touch-manipulation"
               >
-                <Maximize className="h-4 w-4" />
+                <Maximize className="h-5 w-5 md:h-4 md:w-4" />
               </Button>
               <Button
                 size="icon"
                 variant={showLabels ? "default" : "secondary"}
                 onClick={() => setShowLabels(!showLabels)}
                 title="Toggle Labels"
+                className="md:h-10 md:w-10 h-12 w-12 touch-manipulation"
               >
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-5 w-5 md:h-4 md:w-4" />
               </Button>
             </div>
 
@@ -105,38 +109,41 @@ export default function MapViewer({
                   return (
                     <div
                       key={location.id}
-                      className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group"
+                      className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group touch-manipulation"
                       style={{ left: x, top: y }}
                       onClick={() => onLocationClick?.(location)}
                     >
-                      {/* Marker Pin */}
-                      <div
-                        className={cn(
-                          'relative transition-all duration-200',
-                          isSelected ? 'scale-125' : 'group-hover:scale-110'
-                        )}
-                      >
-                        {/* Ping animation for selected */}
-                        {isSelected && (
-                          <span className="absolute inset-0 animate-ping">
-                            <MapPin className="h-8 w-8 text-primary" />
-                          </span>
-                        )}
-                        
-                        {/* Main pin */}
-                        <MapPin
+                      {/* Larger touch target for mobile */}
+                      <div className="p-2 -m-2">
+                        {/* Marker Pin */}
+                        <div
                           className={cn(
-                            'h-8 w-8 drop-shadow-lg',
-                            location.type === 'hotdrop' && 'text-red-500',
-                            location.type === 'safe-zone' && 'text-green-500',
-                            location.type === 'compound' && 'text-blue-500',
-                            location.type === 'vehicle-spawn' && 'text-yellow-500',
-                            location.type === 'sniper-spot' && 'text-purple-500',
-                            location.type === 'cover-position' && 'text-gray-400',
-                            location.type === 'landmark' && 'text-cyan-500',
-                            isSelected && 'text-primary'
+                            'relative transition-all duration-200',
+                            isSelected ? 'scale-125' : 'group-hover:scale-110 group-active:scale-110'
                           )}
-                        />
+                        >
+                          {/* Ping animation for selected */}
+                          {isSelected && (
+                            <span className="absolute inset-0 animate-ping">
+                              <MapPin className="h-8 w-8 md:h-8 md:w-8 text-primary" />
+                            </span>
+                          )}
+                          
+                          {/* Main pin - Larger on mobile */}
+                          <MapPin
+                            className={cn(
+                              'h-10 w-10 md:h-8 md:w-8 drop-shadow-lg',
+                              location.type === 'hotdrop' && 'text-red-500',
+                              location.type === 'safe-zone' && 'text-green-500',
+                              location.type === 'compound' && 'text-blue-500',
+                              location.type === 'vehicle-spawn' && 'text-yellow-500',
+                              location.type === 'sniper-spot' && 'text-purple-500',
+                              location.type === 'cover-position' && 'text-gray-400',
+                              location.type === 'landmark' && 'text-cyan-500',
+                              isSelected && 'text-primary'
+                            )}
+                          />
+                        </div>
                       </div>
 
                       {/* Label */}
