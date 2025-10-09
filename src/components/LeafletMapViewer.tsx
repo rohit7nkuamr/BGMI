@@ -93,38 +93,76 @@ export default function LeafletMapViewer({
       attributionControl: false
     })
 
-    // Add custom tile layer (using a simple colored background for now)
-    // In production, you would use actual map tiles
-    L.tileLayer('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', {
-      maxZoom: config.maxZoom,
-      tileSize: 256
-    }).addTo(map)
-
-    // Add grid overlay for reference
-    const GridLayerWithTiles = L.GridLayer.extend({
-      createTile: function(coords: L.Coords) {
-        const tile = document.createElement('canvas')
-        const ctx = tile.getContext('2d')
-        if (ctx) {
-          tile.width = 256
-          tile.height = 256
-          ctx.strokeStyle = '#666'
-          ctx.lineWidth = 1
-          ctx.strokeRect(0, 0, 256, 256)
-          ctx.fillStyle = '#999'
-          ctx.font = '12px monospace'
-          ctx.fillText(`${coords.x},${coords.y},${coords.z}`, 10, 20)
-        }
-        return tile
-      }
-    })
+    // Try to load real map image (supports .jpg, .jpeg, .png), fallback to gradient background
+    const imageBounds: L.LatLngBoundsExpression = [[-50, -50], [50, 50]]
     
-    // @ts-ignore - Leaflet extend pattern
-    const gridLayer = new GridLayerWithTiles({
-      tileSize: 256,
-      opacity: 0.1
-    })
-    gridLayer.addTo(map)
+    // Try multiple image formats
+    const tryLoadImage = (formats: string[], index = 0) => {
+      if (index >= formats.length) {
+        // No image found, use gradient background
+        loadFallbackBackground()
+        return
+      }
+
+      const mapImagePath = `/maps/${mapId}.${formats[index]}`
+      const img = new Image()
+      
+      img.onload = () => {
+        // Image exists, use it as overlay
+        L.imageOverlay(mapImagePath, imageBounds, {
+          opacity: 1,
+          interactive: false
+        }).addTo(map)
+      }
+      
+      img.onerror = () => {
+        // Try next format
+        tryLoadImage(formats, index + 1)
+      }
+      
+      img.src = mapImagePath
+    }
+
+    const loadFallbackBackground = () => {
+      // Image doesn't exist, use gradient background with grid
+      L.tileLayer('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', {
+        maxZoom: config.maxZoom,
+        tileSize: 256
+      }).addTo(map)
+
+      // Add grid overlay for reference
+      const GridLayerWithTiles = L.GridLayer.extend({
+        createTile: function(coords: L.Coords) {
+          const tile = document.createElement('canvas')
+          const ctx = tile.getContext('2d')
+          if (ctx) {
+            tile.width = 256
+            tile.height = 256
+            ctx.strokeStyle = '#666'
+            ctx.lineWidth = 1
+            ctx.strokeRect(0, 0, 256, 256)
+            ctx.fillStyle = '#999'
+            ctx.font = '12px monospace'
+            ctx.fillText(`${coords.x},${coords.y},${coords.z}`, 10, 20)
+          }
+          return tile
+        }
+      })
+      
+      // @ts-ignore - Leaflet extend pattern
+      const gridLayer = new GridLayerWithTiles({
+        tileSize: 256,
+        opacity: 0.1
+      })
+      gridLayer.addTo(map)
+    }
+
+    // Try to load image in order: jpg, jpeg, png
+    tryLoadImage(['jpg', 'jpeg', 'png'])
+    
+    // Set map bounds
+    map.setMaxBounds(imageBounds)
+    map.fitBounds(imageBounds)
 
     mapRef.current = map
 

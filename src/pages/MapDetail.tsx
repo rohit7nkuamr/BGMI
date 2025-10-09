@@ -4,7 +4,7 @@ import { getMapById } from '@/data/maps'
 import { getLocationsByMap } from '@/data/locations'
 import { getStrategiesByMap } from '@/data/strategies'
 import LocationCard from '@/components/LocationCard'
-import LeafletMapViewer from '@/components/LeafletMapViewer'
+import GraphicalMapViewer from '@/components/GraphicalMapViewer'
 import Button from '@/components/ui/Button'
 import Badge from '@/components/ui/Badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -101,7 +101,7 @@ export default function MapDetail() {
           </div>
           <Card className="overflow-hidden">
             <div className="h-[600px]">
-              <LeafletMapViewer
+              <GraphicalMapViewer
                 mapId={mapId!}
                 locations={locations}
                 selectedLocation={selectedLocation}
