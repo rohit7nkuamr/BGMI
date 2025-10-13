@@ -559,8 +559,107 @@ export const vikendiLocations: Location[] = [
   }
 ]
 
+export const rondoLocations: Location[] = [
+  {
+    id: 'tech-tower',
+    mapId: 'rondo',
+    name: 'Tech Tower',
+    type: 'hotdrop',
+    coordinates: { x: 50, y: 50 },
+    lootTier: 'extreme',
+    description: 'Central skyscraper with multiple floors. Vertical combat at its finest with top-tier loot.',
+    tips: [
+      'Use ziplines for quick vertical movement',
+      'Control the top floors for advantage',
+      'Watch for enemies on every floor',
+      'Grenades are crucial for clearing floors'
+    ],
+    dangerLevel: 'extreme'
+  },
+  {
+    id: 'cyber-plaza',
+    mapId: 'rondo',
+    name: 'Cyber Plaza',
+    type: 'hotdrop',
+    coordinates: { x: 40, y: 45 },
+    lootTier: 'high',
+    description: 'Futuristic shopping complex with neon lights. Multiple entry points and close-quarters combat.',
+    tips: [
+      'Use the mall layout to your advantage',
+      'Check corners constantly',
+      'Escalators provide quick rotation',
+      'Good for SMG and shotgun fights'
+    ],
+    dangerLevel: 'high'
+  },
+  {
+    id: 'data-center',
+    mapId: 'rondo',
+    name: 'Data Center',
+    type: 'compound',
+    coordinates: { x: 60, y: 55 },
+    lootTier: 'high',
+    description: 'Server farm with tight corridors. Excellent loot but challenging navigation.',
+    tips: [
+      'Server racks provide cover',
+      'Sound is amplified indoors',
+      'Multiple exit routes available',
+      'Watch for campers'
+    ],
+    dangerLevel: 'moderate'
+  },
+  {
+    id: 'sky-bridge',
+    mapId: 'rondo',
+    name: 'Sky Bridge',
+    type: 'landmark',
+    coordinates: { x: 55, y: 40 },
+    lootTier: 'medium',
+    description: 'Elevated walkway connecting buildings. High risk crossing but good for rotations.',
+    tips: [
+      'Cross quickly to avoid snipers',
+      'Use smoke grenades',
+      'Good vantage point for scouting',
+      'Risky but fast rotation'
+    ],
+    dangerLevel: 'high'
+  },
+  {
+    id: 'neon-district',
+    mapId: 'rondo',
+    name: 'Neon District',
+    type: 'safe-zone',
+    coordinates: { x: 35, y: 60 },
+    lootTier: 'medium',
+    description: 'Colorful urban area with shops and restaurants. Moderate loot with decent cover.',
+    tips: [
+      'Good for early game looting',
+      'Multiple buildings to loot',
+      'Easy rotation options',
+      'Relatively safe landing'
+    ],
+    dangerLevel: 'safe'
+  },
+  {
+    id: 'underground-station',
+    mapId: 'rondo',
+    name: 'Underground Station',
+    type: 'compound',
+    coordinates: { x: 45, y: 65 },
+    lootTier: 'high',
+    description: 'Subway system with tunnels and platforms. Unique underground combat experience.',
+    tips: [
+      'Tunnels provide safe rotation',
+      'Limited escape routes',
+      'Flashbangs are effective',
+      'Watch both ends of platforms'
+    ],
+    dangerLevel: 'moderate'
+  }
+]
+
 export const getAllLocations = (): Location[] => {
-  return [...erangelLocations, ...livikLocations, ...sanhokLocations, ...miramarLocations, ...vikendiLocations]
+  return [...erangelLocations, ...livikLocations, ...sanhokLocations, ...miramarLocations, ...vikendiLocations, ...rondoLocations]
 }
 
 export const getLocationsByMap = (mapId: string): Location[] => {

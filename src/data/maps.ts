@@ -50,6 +50,16 @@ export const bgmiMaps: BGMIMap[] = [
     thumbnail: '/maps/livik-thumb.jpg',
     terrain: ['Nordic', 'Waterfall', 'Hot Springs', 'Volcano'],
     bestFor: ['Quick matches', 'Intense combat', 'Practice aim']
+  },
+  {
+    id: 'rondo',
+    name: 'Rondo',
+    size: '2x2 km',
+    description: 'The newest addition to BGMI! A compact urban map with futuristic elements, vertical gameplay, and fast-paced action. Features high-tech buildings and unique combat zones.',
+    imageUrl: '/maps/rondo.jpg',
+    thumbnail: '/maps/rondo-thumb.jpg',
+    terrain: ['Urban', 'Futuristic', 'Vertical', 'Tech'],
+    bestFor: ['Quick matches', 'Close combat', 'Vertical gameplay']
   }
 ]
 
